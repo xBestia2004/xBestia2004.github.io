@@ -2,259 +2,261 @@
 <html lang="pl">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dariusz Kisiel | Linux, sieci i automatyzacja IT</title>
-  <meta name="description" content="Dariusz Kisiel — administrator systemów Linux i sieci, specjalista automatyzacji IT, cyberbezpieczeństwa i DevOps z Lublina.">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Dariusz Kisiel | Technik informatyk z Lublina, Linux, sieci i automatyzacja</title>
+  <meta name="description" content="Dariusz Kisiel, technik informatyk i student informatyki KUL z Lublina. Linux, Proxmox, sieci LAN, Python, bezpieczeństwo i serwis sprzętu. Projekty open source, certyfikaty Cisco i kontakt.">
   <meta name="author" content="Dariusz Kisiel">
-  <meta name="theme-color" content="#07110e">
+  <meta name="theme-color" content="#0d0d0f">
   <link rel="canonical" href="https://dariuszkisiel.pl/">
+  <link rel="icon" href="favicon.ico" sizes="any">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
-  <meta property="og:type" content="website">
+  <link rel="icon" href="favicon.png" type="image/png" sizes="32x32">
+  <link rel="apple-touch-icon" href="apple-touch-icon.png">
+  <meta property="og:type" content="profile">
   <meta property="og:locale" content="pl_PL">
-  <meta property="og:title" content="Dariusz Kisiel | Linux, sieci i automatyzacja IT">
-  <meta property="og:description" content="Administracja systemami Linux, sieci, automatyzacja IT, cyberbezpieczeństwo i DevOps.">
+  <meta property="og:title" content="Dariusz Kisiel — technik informatyk, Linux, sieci i projekty open source">
+  <meta property="og:description" content="Linux, Proxmox, sieci LAN, Python, bezpieczeństwo i serwis sprzętu. Prowadzę Wilczy Sprzęt.">
   <meta property="og:url" content="https://dariuszkisiel.pl/">
-  <meta property="og:site_name" content="Dariusz Kisiel — portfolio IT">
-  <meta name="twitter:card" content="summary">
+  <meta property="og:site_name" content="Dariusz Kisiel">
+  <meta property="og:image" content="https://dariuszkisiel.pl/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Dariusz Kisiel — Linux, sieci i automatyzacja">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:image" content="https://dariuszkisiel.pl/social-card.png">
   <script type="application/ld+json">
-  {"@context":"https://schema.org","@type":"Person","name":"Dariusz Kisiel","url":"https://dariuszkisiel.pl/","email":"mailto:dariuszkisiel@wilczysprzet.pl","telephone":"+48 573 819 180","jobTitle":"Administrator systemów Linux i automatyzacji IT","sameAs":["https://github.com/xBestia2004","https://www.linkedin.com/in/dariusz-kisiel/"]}
+  {"@context":"https://schema.org","@graph":[
+   {"@type":"Person","@id":"https://dariuszkisiel.pl/#person","name":"Dariusz Kisiel","alternateName":"BlackWolfHacker","url":"https://dariuszkisiel.pl/","email":"mailto:dariuszkisiel@wilczysprzet.pl","telephone":"+48573819180","jobTitle":"Technik informatyk","address":{"@type":"PostalAddress","addressLocality":"Lublin","addressCountry":"PL"},"knowsAbout":["Linux","Proxmox VE","Sieci LAN","Python","Docker","Cyberbezpieczeństwo","Automatyzacja IT","Serwis sprzętu komputerowego","Kopie zapasowe"],"sameAs":["https://github.com/xBestia2004","https://www.linkedin.com/in/dariusz-kisiel/","https://profile.hackthebox.com/profile/01a1cc77-43d5-739f-9aeb-d654a6a9dc25"],"worksFor":{"@type":"Organization","@id":"https://wilczysprzet.pl/#organization","name":"Wilczy Sprzęt","url":"https://wilczysprzet.pl/"}},
+   {"@type":"ProfilePage","@id":"https://dariuszkisiel.pl/#profile","url":"https://dariuszkisiel.pl/","name":"Dariusz Kisiel","inLanguage":"pl-PL","mainEntity":{"@id":"https://dariuszkisiel.pl/#person"}}]}
   </script>
   <style>
-    :root {
-      color-scheme: dark;
-      --bg: #07110e;
-      --panel: #0d1915;
-      --panel-strong: #12231d;
-      --text: #d9f7e9;
-      --muted: #9ab9aa;
-      --accent: #00e58f;
-      --accent-strong: #62ffc1;
-      --border: rgba(0, 229, 143, .25);
-      --shadow: 0 18px 50px rgba(0, 0, 0, .25);
-      --sans: Inter, ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
-    }
-
-    * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 88px; }
-    body {
-      margin: 0;
-      font-family: var(--sans);
-      background:
-        radial-gradient(circle at 15% 0%, rgba(0, 229, 143, .09), transparent 34rem),
-        var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    a { color: var(--accent-strong); text-decoration-thickness: 1px; text-underline-offset: 4px; }
-    a:hover { color: #fff; }
-    a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; }
-
-    .skip-link { position: fixed; top: -100px; left: 16px; z-index: 100; padding: 10px 14px; background: var(--accent); color: #001b10; }
-    .skip-link:focus { top: 12px; }
-    .container { width: min(100% - 32px, 1120px); margin-inline: auto; }
-
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      border-bottom: 1px solid var(--border);
-      background: rgba(7, 17, 14, .9);
-      backdrop-filter: blur(14px);
-    }
-    .nav-inner { min-height: 64px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
-    .brand { color: var(--accent); font-family: var(--mono); font-weight: 800; letter-spacing: .06em; text-decoration: none; }
-    .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px 20px; font-family: var(--mono); font-size: .84rem; }
-    .nav-links a { color: var(--muted); text-decoration: none; }
-    .nav-links a:hover { color: var(--accent-strong); }
-
-    .hero { padding: 88px 0 64px; display: grid; grid-template-columns: minmax(0, 1.35fr) minmax(290px, .65fr); align-items: center; gap: clamp(34px, 7vw, 80px); }
-    .eyebrow { color: var(--accent); font-family: var(--mono); font-weight: 700; letter-spacing: .14em; text-transform: uppercase; font-size: .78rem; }
-    .availability { display: inline-flex; align-items: center; gap: 9px; margin-bottom: 20px; padding: 7px 11px; border: 1px solid var(--border); border-radius: 999px; color: var(--muted); background: rgba(0, 229, 143, .05); font-family: var(--mono); font-size: .76rem; }
-    .availability::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 14px var(--accent); }
-    h1, h2, h3 { line-height: 1.18; color: #fff; }
-    h1 { max-width: 820px; margin: 14px 0 20px; font-size: clamp(2.35rem, 6.3vw, 4.65rem); letter-spacing: -.06em; }
-    h2 { font-size: clamp(1.55rem, 4vw, 2.25rem); margin: 0 0 20px; letter-spacing: -.035em; }
-    h2::before { content: "> "; color: var(--accent); }
-    .lead { max-width: 720px; margin: 0; color: var(--muted); font-size: clamp(1.05rem, 2.2vw, 1.2rem); }
-    .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
-    .btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 10px 17px; border: 1px solid var(--accent); border-radius: 7px; color: var(--accent-strong); text-decoration: none; font-weight: 700; transition: transform .18s ease, background .18s ease, color .18s ease; }
-    .btn:hover { transform: translateY(-2px); background: var(--accent); color: #001b10; }
-    .btn.primary { background: var(--accent); color: #001b10; }
-    .btn.primary:hover { background: var(--accent-strong); }
-    .terminal { overflow: hidden; border: 1px solid var(--border); border-radius: 13px; background: #050b09; box-shadow: 0 24px 65px rgba(0, 0, 0, .4); transform: rotate(1deg); }
-    .terminal-bar { display: flex; align-items: center; gap: 7px; padding: 12px 14px; border-bottom: 1px solid rgba(255,255,255,.07); background: #101b17; }
-    .terminal-dot { width: 9px; height: 9px; border-radius: 50%; background: #ff5f57; }
-    .terminal-dot:nth-child(2) { background: #febc2e; }
-    .terminal-dot:nth-child(3) { background: #28c840; }
-    .terminal-title { margin-left: auto; color: #6f8b7e; font-family: var(--mono); font-size: .68rem; }
-    .terminal-body { padding: 20px; color: #b9d4c7; font-family: var(--mono); font-size: .8rem; line-height: 1.85; }
-    .prompt { color: var(--accent); }
-    .command { color: #fff; }
-    .terminal-output { color: #77998a; }
-
-    main { padding-bottom: 70px; }
-    section { position: relative; overflow: hidden; margin-top: 26px; padding: clamp(24px, 5vw, 44px); background: linear-gradient(145deg, rgba(18, 35, 29, .92), rgba(11, 24, 19, .92)); border: 1px solid var(--border); border-radius: 14px; box-shadow: var(--shadow); }
-    section::after { content: attr(data-index); position: absolute; top: 18px; right: 24px; color: rgba(98,255,193,.08); font-family: var(--mono); font-size: clamp(3rem, 8vw, 6rem); font-weight: 900; line-height: 1; pointer-events: none; }
-    .section-intro { max-width: 760px; color: var(--muted); }
-    .tech-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; margin-top: 24px; }
-    .tech { padding: 18px; border: 1px solid var(--border); border-radius: 9px; background: rgba(0, 0, 0, .16); transition: transform .18s ease, border-color .18s ease, background .18s ease; }
-    .tech:hover { transform: translateY(-3px); border-color: rgba(0,229,143,.55); background: rgba(0,229,143,.05); }
-    .tech strong { display: block; color: var(--accent-strong); margin-bottom: 5px; font-family: var(--mono); font-size: .93rem; }
-    .tech span { color: var(--muted); font-size: .92rem; }
-
-    .timeline { display: grid; gap: 14px; }
-    .entry { padding: 18px 20px; border-left: 2px solid var(--accent); background: rgba(0,0,0,.13); border-radius: 0 9px 9px 0; }
-    .entry h3 { margin: 0 0 5px; font-size: 1.08rem; }
-    .meta { color: var(--accent); font-family: var(--mono); font-size: .8rem; }
-    .entry ul { margin: 10px 0 0; padding-left: 20px; color: var(--muted); }
-
-    .cert-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; margin-top: 20px; }
-    .cert-item { display: flex; flex-direction: column; justify-content: space-between; min-height: 130px; padding: 18px; border: 1px solid var(--border); border-radius: 9px; background: rgba(0, 0, 0, .16); }
-    .cert-item a { width: fit-content; margin-top: 14px; font-size: .8rem; text-transform: uppercase; letter-spacing: .08em; }
-    details { margin-top: 18px; padding: 14px 16px; border: 1px dashed var(--border); border-radius: 9px; }
-    summary { cursor: pointer; color: var(--accent-strong); font-weight: 700; }
-
-    .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; margin-top: 22px; }
-    .contact-item { padding: 16px; border: 1px solid var(--border); border-radius: 9px; background: rgba(0, 0, 0, .16); }
-    .contact-item small { display: block; color: var(--muted); margin-bottom: 6px; font-family: var(--mono); }
-    footer { padding: 24px 0 50px; color: var(--muted); text-align: center; font-family: var(--mono); font-size: .82rem; }
-
-    @media (max-width: 720px) {
-      .nav-inner { align-items: flex-start; padding: 13px 0; }
-      .nav-links { max-width: 250px; gap: 5px 13px; }
-      .hero { grid-template-columns: 1fr; padding-top: 58px; }
-      .terminal { transform: none; }
-      section { border-radius: 10px; }
-      section::after { right: 14px; }
-    }
-    @media (prefers-reduced-motion: reduce) {
-      html { scroll-behavior: auto; }
-      *, *::before, *::after { transition: none !important; }
-    }
+    :root{color-scheme:dark;--bg:#0d0d0f;--panel:#16161a;--panel-hover:#1c1c22;--text:#f3eee6;--muted:#b3ada4;--accent:#c8a96a;--accent-hover:#ddc08a;--line:rgba(200,169,106,.28);--line-strong:rgba(200,169,106,.55);--serif:"Iowan Old Style","Palatino Linotype",Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;--mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px}
+    a{color:var(--accent);text-underline-offset:3px}
+    a:hover{color:var(--accent-hover)}
+    a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--accent);color:var(--bg);padding:.5rem 1rem;z-index:10}
+    .wrap{width:min(100% - 2.5rem,760px);margin:0 auto;padding:3.5rem 0 4rem}
+    .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;margin:0 0 2rem;padding-bottom:1rem;border-bottom:1px solid rgba(200,169,106,.16)}
+    .brand{font-family:var(--mono);color:var(--accent);font-weight:600;letter-spacing:.12em;font-size:.82rem;text-decoration:none}
+    .nav{display:flex;flex-wrap:wrap;gap:.5rem 1.15rem;font-family:var(--mono);font-size:.76rem;letter-spacing:.04em}
+    .nav a{color:var(--muted);text-decoration:none}
+    .nav a:hover{color:var(--accent-hover)}
+    h1{margin:0 0 .4rem;font-family:var(--serif);font-size:clamp(2.3rem,7vw,3.4rem);font-weight:400;letter-spacing:-.02em;line-height:1.1}
+    .hero{display:flex;gap:1.25rem;align-items:center;margin:0 0 1.5rem}
+    .hero-text{min-width:0}
+    .role{font-family:var(--serif);font-size:clamp(1.1rem,3vw,1.35rem);color:var(--accent);margin:0}
+    .avatar{width:160px;height:160px;border-radius:50%;object-fit:cover;flex-shrink:0;border:1px solid var(--line);background:var(--panel)}
+    .job-search{color:var(--muted);margin:0 0 2rem;max-width:40rem;padding:1rem 1.15rem;background:var(--panel);border:1px solid var(--line);border-left:3px solid var(--accent);border-radius:6px;font-size:1.03rem}
+    .lead{color:var(--muted);margin:0 0 1.5rem;max-width:40rem;font-size:1.08rem}
+    .actions{display:flex;flex-wrap:wrap;gap:.75rem;margin-bottom:3rem}
+    .btn{display:inline-flex;align-items:center;min-height:46px;padding:.6rem 1.2rem;border:1px solid var(--accent);border-radius:4px;text-decoration:none;font-weight:600;transition:background .15s ease,color .15s ease,border-color .15s ease}
+    .btn.primary{background:var(--accent);color:var(--bg)}.btn.primary:hover{background:var(--accent-hover);color:var(--bg)}
+    .btn.subtle{border-color:var(--line);color:var(--text)}.btn.subtle:hover{border-color:var(--accent);color:var(--accent-hover)}
+    h2{font-family:var(--serif);font-size:1.4rem;font-weight:700;margin:3rem 0 1rem;padding-top:1.5rem;border-top:1px solid var(--line)}
+    ul{padding-left:1.1rem;margin:0}li{margin:.35rem 0}li::marker{color:var(--accent)}ul ul{margin:.4rem 0 .15rem}
+    .grid{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+    .card{background:var(--panel);border:1px solid var(--line);border-radius:6px;padding:1rem 1.2rem}
+    .card h3{margin:0 0 .3rem;font-size:1rem}.card p{margin:0;color:var(--muted);font-size:.95rem}
+    .projects{margin:.85rem 0 1rem}
+    .project{display:flex;flex-direction:column;justify-content:space-between;transition:border-color .15s ease,background .15s ease}
+    .project:hover{border-color:var(--line-strong);background:var(--panel-hover)}
+    .project-head{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}
+    .project h3{margin:0 0 .25rem;font-family:var(--mono);font-size:.98rem;font-weight:600}
+    .project h3 a{color:var(--text);text-decoration:none}
+    .project h3 a:hover{color:var(--accent-hover)}
+    .project-meta{display:block;font-family:var(--mono);font-size:.72rem;color:var(--accent);letter-spacing:.03em;margin:0 0 .6rem}
+    .project p{margin:0 0 .85rem;font-size:.92rem;line-height:1.58}
+    .project-link{font-family:var(--mono);font-size:.76rem;text-decoration:none;letter-spacing:.03em;width:fit-content}
+    .span-2{grid-column:1/-1}
+    .section-note{margin:.85rem 0 0;color:var(--muted);font-size:.95rem}
+    .certs{margin:.85rem 0 1rem}
+    .certs-label{margin:1rem 0 .35rem;font-weight:600}
+    .certs ul{margin:.2rem 0 0;font-size:.95rem}
+    .certs li{margin:.18rem 0}
+    .certs-note{margin:0;color:var(--muted)}
+    .certs .span-2 ul{columns:2;column-gap:1.5rem}
+    .contact{display:grid;grid-template-columns:repeat(2,1fr);gap:.9rem}
+    .contact span{color:var(--muted);font-family:var(--mono);font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;display:block}
+    footer{margin-top:3.5rem;padding-top:1.25rem;border-top:1px solid rgba(200,169,106,.16);color:var(--muted);font-family:var(--mono);font-size:.75rem;display:flex;flex-wrap:wrap;justify-content:space-between;gap:.5rem}
+    @media(max-width:600px){.wrap{padding:2.25rem 0 3rem}.grid,.contact{grid-template-columns:1fr}.btn{flex:1 1 100%;justify-content:center}.hero{flex-direction:column;align-items:flex-start;gap:1rem}.avatar{width:112px;height:112px}.certs .span-2 ul{columns:1}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important}}
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Przejdź do treści</a>
-  <nav aria-label="Główna nawigacja">
-    <div class="container nav-inner">
-      <a class="brand" href="#top">DK://</a>
-      <div class="nav-links">
-        <a href="#technologie">Technologie</a>
-        <a href="#doswiadczenie">Doświadczenie</a>
-        <a href="#certyfikaty">Certyfikaty</a>
+  <a class="skip" href="#main">Przejdź do treści</a>
+  <main class="wrap" id="main">
+    <header class="topbar">
+      <a class="brand" href="#main">DK://</a>
+      <nav class="nav" aria-label="Nawigacja">
+        <a href="#zakres">Zakres</a>
+        <a href="#github">Projekty</a>
+        <a href="#wyksztalcenie">Certyfikaty</a>
         <a href="#kontakt">Kontakt</a>
+      </nav>
+    </header>
+
+    <div class="hero">
+      <picture>
+        <source srcset="img/dariusz-kisiel.webp" type="image/webp">
+        <img class="avatar" src="img/dariusz-kisiel.jpg" alt="Dariusz Kisiel" width="160" height="160">
+      </picture>
+      <div class="hero-text">
+        <h1>Dariusz Kisiel</h1>
+        <p class="role">Technik informatyk z Lublina. Linux, sieci i sprzęt.</p>
       </div>
     </div>
-  </nav>
-
-  <header class="container hero" id="top">
-    <div>
-      <div class="availability">Lublin · praca lokalna i zdalna</div>
-      <div class="eyebrow">Linux · sieci · automatyzacja · bezpieczeństwo</div>
-      <h1>Buduję systemy IT, które po prostu działają.</h1>
-      <p class="lead">Nazywam się Dariusz Kisiel. Administruję systemami Linux i Windows, rozwiązuję problemy sieciowe oraz automatyzuję powtarzalną pracę — od serwera po stanowisko użytkownika.</p>
-      <div class="actions">
-        <a class="btn primary" href="#technologie">Poznaj mój stack</a>
-        <a class="btn" href="https://github.com/xBestia2004" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-        <a class="btn" href="#kontakt">Porozmawiajmy</a>
-      </div>
+    <p class="lead">Studiuję informatykę na KUL i prowadzę Wilczy Sprzęt. Zajmuję się serwerami Linux i Proxmox, sieciami LAN, kopiami danych, automatyzacją oraz diagnostyką i modernizacją komputerów. Pracuję w Lublinie i zdalnie.</p>
+    <p class="job-search">Szukam pracy w IT: helpdesk, service desk, SOC L1 albo administracja Linux. Zdalnie lub w Lublinie, od zaraz. Jeśli masz taką ofertę, <a href="mailto:dariuszkisiel@wilczysprzet.pl">napisz do mnie</a> albo zobacz mój profil na <a href="https://www.linkedin.com/in/dariusz-kisiel/" rel="noopener noreferrer me">LinkedIn</a>.</p>
+    <div class="actions">
+      <a class="btn primary" href="mailto:dariuszkisiel@wilczysprzet.pl">Napisz do mnie</a>
+      <a class="btn" href="tel:+48573819180">Zadzwoń: 573 819 180</a>
+      <a class="btn subtle" href="https://github.com/xBestia2004" target="_blank" rel="noopener noreferrer me">GitHub ↗</a>
     </div>
-    <div class="terminal" aria-label="Terminal prezentujący specjalizacje">
-      <div class="terminal-bar"><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-dot"></span><span class="terminal-title">dariusz@portfolio:~</span></div>
-      <div class="terminal-body">
-        <div><span class="prompt">$</span> <span class="command">whoami</span></div>
-        <div class="terminal-output">administrator / automatyk / technik IT</div><br>
-        <div><span class="prompt">$</span> <span class="command">cat specjalizacje.txt</span></div>
-        <div class="terminal-output">Linux · sieci · Python · DevOps</div><br>
-        <div><span class="prompt">$</span> <span class="command">systemctl is-active podejscie</span></div>
-        <div class="terminal-output">active — diagnoza → rozwiązanie → monitoring</div>
-      </div>
+
+    <h2 id="zakres">Czym się zajmuję</h2>
+    <div class="grid">
+      <div class="card"><h3>Linux i Proxmox</h3><p>Debian, Ubuntu Server, wirtualizacja Proxmox VE i kontenery Docker.</p></div>
+      <div class="card"><h3>Sieci LAN</h3><p>Okablowanie, szafy RACK, konfiguracja switchy i routerów.</p></div>
+      <div class="card"><h3>Backup</h3><p>Konfiguracja kopii zapasowych i regularne sprawdzanie, czy da się je odtworzyć.</p></div>
+      <div class="card"><h3>Sprzęt</h3><p>Diagnostyka, wymiana SSD i RAM oraz poprawa chłodzenia laptopów.</p></div>
     </div>
-  </header>
 
-  <main class="container" id="main">
-    <section id="technologie" data-index="01">
-      <h2>Technologie</h2>
-      <p class="section-intro">Koncentruję się na utrzymaniu infrastruktury, automatyzacji powtarzalnych zadań i rozwiązywaniu realnych problemów użytkowników oraz firm.</p>
-      <div class="tech-grid">
-        <div class="tech"><strong>Linux i serwery</strong><span>Administracja systemami, usługi WWW, diagnostyka i utrzymanie.</span></div>
-        <div class="tech"><strong>Sieci</strong><span>Projektowanie, konfiguracja usług sieciowych i analiza przepustowości.</span></div>
-        <div class="tech"><strong>Python i automatyzacja</strong><span>Skrypty operacyjne, integracje i ograniczanie pracy ręcznej.</span></div>
-        <div class="tech"><strong>Cybersecurity</strong><span>Bezpieczna konfiguracja, analiza zagrożeń i higiena cyfrowa.</span></div>
-        <div class="tech"><strong>DevOps</strong><span>Git, GitHub, wdrożenia, monitoring i powtarzalne procesy.</span></div>
-        <div class="tech"><strong>Windows</strong><span>Administracja stacjami i serwerami, konfiguracja oraz wsparcie użytkowników.</span></div>
-      </div>
-    </section>
-
-    <section id="doswiadczenie" data-index="02">
-      <h2>Doświadczenie i edukacja</h2>
-      <p class="section-intro">Praktyka techniczna, utrzymanie witryn i bezpośrednia praca z użytkownikami — uzupełnione formalną edukacją informatyczną.</p>
-      <div class="timeline">
-        <article class="entry">
-          <div class="meta">Praca dodatkowa</div>
-          <h3>Kurier — Uber Eats</h3>
-          <ul><li>Realizacja dostaw i samodzielna organizacja pracy w terenie.</li><li>Bezpośrednia obsługa klientów oraz sprawne działanie pod presją czasu.</li></ul>
-        </article>
-        <article class="entry">
-          <div class="meta">06.2022 – 04.2024</div>
-          <h3>Administrator witryny — Biblioteka we Włodawie</h3>
-          <ul><li>Administracja witryną biblioteczną.</li><li>Konserwacja sprzętu komputerowego.</li><li>Wsparcie użytkowników w obsłudze komputerów.</li></ul>
-        </article>
-        <article class="entry">
-          <div class="meta">05.2022</div>
-          <h3>Praktykant techniczny — Zespół Szkół w Sławatyczach</h3>
-          <ul><li>Diagnozowanie i naprawa sprzętu oraz instalacja systemów.</li><li>Projektowanie sieci i dobór urządzeń.</li><li>Konfiguracja usług sieciowych i infrastruktury lokalnej.</li></ul>
-        </article>
-        <article class="entry">
-          <div class="meta">09.2019 – 04.2024</div>
-          <h3>Technik informatyk — Zespół Szkół Zawodowych nr 1 i II LO</h3>
-        </article>
-        <article class="entry">
-          <div class="meta">10.2024 – obecnie</div>
-          <h3>Informatyka — Katolicki Uniwersytet Lubelski</h3>
-          <p class="section-intro">Studia licencjackie rozwijające kompetencje z administracji, programowania, sieci i bezpieczeństwa.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="certyfikaty" data-index="03">
-      <h2>Wybrane certyfikaty Cisco</h2>
-      <div class="cert-grid">
-        <div class="cert-item"><strong>Linux Essentials</strong><a href="Certyfikaty_Cisco/Linux%20Essentials.pdf" target="_blank" rel="noopener noreferrer">Zobacz PDF</a></div>
-        <div class="cert-item"><strong>Cyber Threat Management</strong><a href="Certyfikaty_Cisco/Cyber%20Threat%20Management.pdf" target="_blank" rel="noopener noreferrer">Zobacz PDF</a></div>
-        <div class="cert-item"><strong>Network Technician Career Path Exam</strong><a href="Certyfikaty_Cisco/Network%20Technician%20Career%20Path%20Exam.pdf" target="_blank" rel="noopener noreferrer">Zobacz PDF</a></div>
-        <div class="cert-item"><strong>Python Essentials 2</strong><a href="Certyfikaty_Cisco/Python%20Essentials%202.pdf" target="_blank" rel="noopener noreferrer">Zobacz PDF</a></div>
-        <div class="cert-item"><strong>Introduction to Cybersecurity</strong><a href="Certyfikaty_Cisco/Introduction%20to%20Cybersecurity.pdf" target="_blank" rel="noopener noreferrer">Zobacz PDF</a></div>
-      </div>
-      <details>
-        <summary>Pokaż pozostałe certyfikaty</summary>
-        <div class="cert-grid">
-          <div class="cert-item"><strong>Digital Safety and Security Awareness</strong><a href="Certyfikaty_Cisco/Digital%20Safety%20and%20Security%20Awareness.pdf" target="_blank" rel="noopener noreferrer">Zobacz PDF</a></div>
-          <div class="cert-item"><strong>Exploring Networking with Cisco Packet Tracer</strong><a href="Certyfikaty_Cisco/Exploring%20Networking%20with%20Cisco%20Packet%20Tracer.pdf" target="_blank" rel="noopener noreferrer">Zobacz PDF</a></div>
-          <div class="cert-item"><strong>Introduction to Data Science</strong><a href="Certyfikaty_Cisco/Introduction%20to%20Data%20Science.pdf" target="_blank" rel="noopener noreferrer">Zobacz PDF</a></div>
-          <div class="cert-item"><strong>Introduction to IoT and Digital Transformation</strong><a href="Certyfikaty_Cisco/Introduction%20to%20IoT%20and%20Digital%20Transformation.pdf" target="_blank" rel="noopener noreferrer">Zobacz PDF</a></div>
-          <div class="cert-item"><strong>Introduction to Modern AI</strong><a href="Certyfikaty_Cisco/Introduction%20to%20Modern%20AI.pdf" target="_blank" rel="noopener noreferrer">Zobacz PDF</a></div>
-          <div class="cert-item"><strong>Linux Unhatched</strong><a href="Certyfikaty_Cisco/Linux%20Unhatched.pdf" target="_blank" rel="noopener noreferrer">Zobacz PDF</a></div>
-          <div class="cert-item"><strong>Networking Basics</strong><a href="Certyfikaty_Cisco/Networking%20Basics.pdf" target="_blank" rel="noopener noreferrer">Zobacz PDF</a></div>
-          <div class="cert-item"><strong>Python Essentials 1</strong><a href="Certyfikaty_Cisco/Python%20Essentials%201.pdf" target="_blank" rel="noopener noreferrer">Zobacz PDF</a></div>
+    <h2 id="github">Wybrane projekty open source</h2>
+    <div class="grid projects">
+      <article class="card project">
+        <div>
+          <h3><a href="https://github.com/xBestia2004/ksef-przegladarka" target="_blank" rel="noopener noreferrer">ksef-przegladarka</a></h3>
+          <span class="project-meta">Python · Django · HTMX · AGPL-3.0</span>
+          <p>Darmowa, lokalna przeglądarka własnych faktur z KSeF 2.0 (oficjalne API MF): logowanie tokenem lub certyfikatem XAdES, filtry, XML, PDF z kodem QR i eksport CSV.</p>
         </div>
-      </details>
-    </section>
+        <a class="project-link" href="https://github.com/xBestia2004/ksef-przegladarka" target="_blank" rel="noopener noreferrer">Zobacz na GitHubie ↗</a>
+      </article>
+      <article class="card project">
+        <div>
+          <h3><a href="https://github.com/xBestia2004/otwarte-firmy" target="_blank" rel="noopener noreferrer">otwarte-firmy</a></h3>
+          <span class="project-meta">Python · Django · Celery · PostgreSQL</span>
+          <p>Otwarta wyszukiwarka polskich firm oparta wyłącznie na oficjalnych rejestrach (KRS, REGON, CEIDG, VAT, VIES, GLEIF). Publiczne REST API i raporty PDF.</p>
+        </div>
+        <a class="project-link" href="https://github.com/xBestia2004/otwarte-firmy" target="_blank" rel="noopener noreferrer">Zobacz na GitHubie ↗</a>
+      </article>
+      <article class="card project">
+        <div>
+          <h3><a href="https://github.com/xBestia2004/sysadmin-toolkit" target="_blank" rel="noopener noreferrer">sysadmin-toolkit</a></h3>
+          <span class="project-meta">Bash · Python · Linux · MIT</span>
+          <p>Zestaw skryptów administracyjnych, diagnostycznych i bezpieczeństwa dla systemów Linux — bez zewnętrznych pakietów PyPI, z trybem <code>--dry-run</code> i menu <code>./zarzadzaj.sh</code>.</p>
+        </div>
+        <a class="project-link" href="https://github.com/xBestia2004/sysadmin-toolkit" target="_blank" rel="noopener noreferrer">Zobacz na GitHubie ↗</a>
+      </article>
+      <article class="card project">
+        <div>
+          <h3><a href="https://github.com/xBestia2004/konfigurator-win" target="_blank" rel="noopener noreferrer">konfigurator-win</a></h3>
+          <span class="project-meta">PowerShell · Bash · Windows · MIT</span>
+          <p>Automatyzacja przygotowania, debloatu i wyposażenia Windows 10/11: tryb CLI, kreator GUI oraz kreator nośnika USB z Linuksa/macOS (<code>autounattend</code>).</p>
+        </div>
+        <a class="project-link" href="https://github.com/xBestia2004/konfigurator-win" target="_blank" rel="noopener noreferrer">Zobacz na GitHubie ↗</a>
+      </article>
+      <article class="card project span-2">
+        <div>
+          <h3><a href="https://github.com/xBestia2004/UniMac" target="_blank" rel="noopener noreferrer">UniMac</a></h3>
+          <span class="project-meta">Python · PySide6 · Qt · macOS / Linux / Windows</span>
+          <p>Wieloplatformowe narzędzie do budowy bootowalnego pendrive'a z wieloma wersjami macOS (od Sierra do Tahoe) oraz obrazów maszyn wirtualnych (QCOW2, VMDK, VHDX, VDI). Fork projektu MultiMac rozszerzony o obsługę Linuksa, Windowsa i nowy interfejs Qt.</p>
+        </div>
+        <a class="project-link" href="https://github.com/xBestia2004/UniMac" target="_blank" rel="noopener noreferrer">Zobacz na GitHubie ↗</a>
+      </article>
+    </div>
+    <p class="section-note">Wszystkie repozytoria i aktywność znajdziesz na profilu <a href="https://github.com/xBestia2004" target="_blank" rel="noopener noreferrer me">github.com/xBestia2004</a>.</p>
 
-    <section id="kontakt" data-index="04">
-      <h2>Kontakt</h2>
-      <p class="section-intro">Masz temat związany z administracją, siecią, bezpieczeństwem albo automatyzacją? Napisz lub zadzwoń.</p>
-      <div class="contact-grid">
-        <div class="contact-item"><small>E-mail</small><a href="mailto:dariuszkisiel@wilczysprzet.pl">dariuszkisiel@wilczysprzet.pl</a></div>
-        <div class="contact-item"><small>Telefon</small><a href="tel:+48573819180">+48 573 819 180</a></div>
-        <div class="contact-item"><small>GitHub</small><a href="https://github.com/xBestia2004" target="_blank" rel="noopener noreferrer">github.com/xBestia2004</a></div>
-        <div class="contact-item"><small>LinkedIn</small><a href="https://www.linkedin.com/in/dariusz-kisiel/" target="_blank" rel="noopener noreferrer">Dariusz Kisiel</a></div>
+    <h2 id="wyksztalcenie">Wykształcenie i certyfikaty</h2>
+    <ul>
+      <li>Technik informatyk</li>
+      <li>Student informatyki, Katolicki Uniwersytet Lubelski</li>
+    </ul>
+    <p class="certs-label">Cisco Networking Academy</p>
+    <div class="grid certs">
+      <div class="card">
+        <h3>Sieci i CCNA</h3>
+        <ul>
+          <li>CCNA: Introduction to Networks</li>
+          <li>CCNA: Switching Routing and Wireless Essentials</li>
+          <li>CCNA: Enterprise Networking Security and Automation</li>
+          <li>Network Technician Career Path</li>
+          <li>Networking Basics</li>
+          <li>Networking Devices and Initial Configuration</li>
+          <li>Network Support and Security</li>
+          <li>Exploring Networking with Cisco Packet Tracer</li>
+          <li>Industrial Networking Essentials</li>
+        </ul>
       </div>
-      <div class="actions"><a class="btn" href="Dariusz%20Kisiel.pdf">Pobierz CV (PDF)</a></div>
-    </section>
-  </main>
+      <div class="card">
+        <h3>Cyberbezpieczeństwo</h3>
+        <ul>
+          <li>Network Defense</li>
+          <li>Endpoint Security</li>
+          <li>Cyber Threat Management</li>
+          <li>Introduction to Cybersecurity</li>
+          <li>Wprowadzenie do cyberbezpieczeństwa</li>
+          <li>Digital Safety and Security Awareness</li>
+          <li>Security and Connectivity Support</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Systemy operacyjne i wsparcie IT</h3>
+        <ul>
+          <li>Linux Essentials</li>
+          <li>Linux Unhatched</li>
+          <li>Operating Systems Support</li>
+          <li>Operating Systems Basics</li>
+          <li>IT Customer Support Basics</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Programowanie i web</h3>
+        <ul>
+          <li>Python Essentials 1</li>
+          <li>Python Essentials 2</li>
+          <li>JavaScript Essentials 1</li>
+          <li>HTML Essentials</li>
+          <li>CSS Essentials</li>
+        </ul>
+      </div>
+      <div class="card span-2">
+        <h3>Pozostałe, w tym English for IT</h3>
+        <ul>
+          <li>English for IT 1</li>
+          <li>English for IT 2</li>
+          <li>English for IT: Describing and Comparing</li>
+          <li>English for IT: People and Quantities</li>
+          <li>Introduction to IoT</li>
+          <li>Wprowadzenie do IoT i transformacji cyfrowej</li>
+          <li>Wprowadzenie do nowoczesnej sztucznej inteligencji</li>
+          <li>Introduction to Data Science</li>
+          <li>Introduction to Greenhouse Gas Accounting for IT</li>
+        </ul>
+      </div>
+    </div>
+    <p class="certs-note">35 ukończonych kursów Cisco Networking Academy. <a href="https://www.linkedin.com/in/dariusz-kisiel/details/certifications/" rel="noopener noreferrer me">Szczegóły i daty na LinkedIn</a>.</p>
 
-  <footer class="container">© 2026 Dariusz Kisiel · Lublin · <a href="#top">Wróć na górę ↑</a></footer>
+    <h2 id="hackthebox">Hack The Box</h2>
+    <p>Ćwiczę bezpieczeństwo i pentesty na platformie Hack The Box. Mój publiczny profil to <a href="https://profile.hackthebox.com/profile/01a1cc77-43d5-739f-9aeb-d654a6a9dc25" target="_blank" rel="noopener noreferrer">xBestia2004</a>.</p>
+
+    <h2 id="firma">Usługi dla firm</h2>
+    <p>Stałą opiekę IT, administrację Linux, kontrolę backupów i hosting WordPress w abonamentach z jasnymi limitami opisuję na stronie <a href="https://wilczysprzet.pl/#abonamenty">wilczysprzet.pl</a>.</p>
+
+    <h2 id="kontakt">Kontakt</h2>
+    <p>Najprościej napisz e-mail z krótkim opisem sprawy albo zadzwoń. Godziny kontaktu są elastyczne, termin ustalamy indywidualnie. Sprawy firmowe możesz też zgłosić przez <a href="https://wilczysprzet.pl/#kontakt">formularz Wilczego Sprzętu</a>.</p>
+    <div class="contact">
+      <div><span>E-mail</span><a href="mailto:dariuszkisiel@wilczysprzet.pl">dariuszkisiel@wilczysprzet.pl</a></div>
+      <div><span>Telefon</span><a href="tel:+48573819180">+48 573 819 180</a></div>
+      <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/dariusz-kisiel/" rel="noopener noreferrer me">Dariusz Kisiel</a></div>
+      <div><span>GitHub</span><a href="https://github.com/xBestia2004" rel="noopener noreferrer me">github.com/xBestia2004</a></div>
+    </div>
+    <footer>
+      <span>© 2026 Dariusz Kisiel · Lublin</span>
+      <a href="#main">Wróć na górę ↑</a>
+    </footer>
+  </main>
 </body>
 </html>
