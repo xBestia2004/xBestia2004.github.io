@@ -36,14 +36,19 @@
     body{margin:0;font-family:var(--sans);background:var(--bg);color:var(--text);line-height:1.7;font-size:17px}
     a{color:var(--accent);text-underline-offset:3px}
     a:hover{color:var(--accent-hover)}
-    a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+    a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
     .skip{position:absolute;left:-999px}.skip:focus{left:1rem;top:1rem;background:var(--accent);color:var(--bg);padding:.5rem 1rem;z-index:10}
     .wrap{width:min(100% - 2.5rem,760px);margin:0 auto;padding:3.5rem 0 4rem}
-    .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.5rem;margin:0 0 2rem;padding-bottom:1rem;border-bottom:1px solid rgba(200,169,106,.16)}
+    .topbar{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:.75rem 1.25rem;margin:0 0 2rem;padding-bottom:1rem;border-bottom:1px solid rgba(200,169,106,.16)}
     .brand{font-family:var(--mono);color:var(--accent);font-weight:600;letter-spacing:.12em;font-size:.82rem;text-decoration:none}
-    .nav{display:flex;flex-wrap:wrap;gap:.5rem 1.15rem;font-family:var(--mono);font-size:.76rem;letter-spacing:.04em}
+    .topbar-right{display:flex;flex-wrap:wrap;align-items:center;gap:.6rem 1.25rem}
+    .nav{display:flex;flex-wrap:wrap;gap:.5rem 1.1rem;font-family:var(--mono);font-size:.76rem;letter-spacing:.04em}
     .nav a{color:var(--muted);text-decoration:none}
     .nav a:hover{color:var(--accent-hover)}
+    .lang-switch{display:inline-flex;border:1px solid var(--line);border-radius:4px;overflow:hidden;font-family:var(--mono);font-size:.72rem}
+    .lang-switch button{appearance:none;border:0;background:transparent;color:var(--muted);padding:.28rem .55rem;cursor:pointer;font:inherit;letter-spacing:.06em;transition:background .15s ease,color .15s ease}
+    .lang-switch button:hover{color:var(--text)}
+    .lang-switch button[aria-pressed="true"]{background:var(--accent);color:var(--bg);font-weight:700}
     h1{margin:0 0 .4rem;font-family:var(--serif);font-size:clamp(2.3rem,7vw,3.4rem);font-weight:400;letter-spacing:-.02em;line-height:1.1}
     .hero{display:flex;gap:1.25rem;align-items:center;margin:0 0 1.5rem}
     .hero-text{min-width:0}
@@ -63,7 +68,6 @@
     .projects{margin:.85rem 0 1rem}
     .project{display:flex;flex-direction:column;justify-content:space-between;transition:border-color .15s ease,background .15s ease}
     .project:hover{border-color:var(--line-strong);background:var(--panel-hover)}
-    .project-head{display:flex;align-items:baseline;justify-content:space-between;gap:.5rem}
     .project h3{margin:0 0 .25rem;font-family:var(--mono);font-size:.98rem;font-weight:600}
     .project h3 a{color:var(--text);text-decoration:none}
     .project h3 a:hover{color:var(--accent-hover)}
@@ -86,16 +90,22 @@
   </style>
 </head>
 <body>
-  <a class="skip" href="#main">Przejdź do treści</a>
+  <a class="skip" href="#main" data-i18n="skip">Przejdź do treści</a>
   <main class="wrap" id="main">
     <header class="topbar">
       <a class="brand" href="#main">DK://</a>
-      <nav class="nav" aria-label="Nawigacja">
-        <a href="#zakres">Zakres</a>
-        <a href="#github">Projekty</a>
-        <a href="#wyksztalcenie">Certyfikaty</a>
-        <a href="#kontakt">Kontakt</a>
-      </nav>
+      <div class="topbar-right">
+        <nav class="nav" aria-label="Nawigacja">
+          <a href="#zakres" data-i18n="nav_scope">Zakres</a>
+          <a href="#github" data-i18n="nav_projects">Projekty</a>
+          <a href="#wyksztalcenie" data-i18n="nav_certs">Certyfikaty</a>
+          <a href="#kontakt" data-i18n="nav_contact">Kontakt</a>
+        </nav>
+        <div class="lang-switch" role="group" aria-label="Język / Language">
+          <button type="button" data-lang="pl" aria-pressed="true">PL</button>
+          <button type="button" data-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </div>
     </header>
 
     <div class="hero">
@@ -105,79 +115,79 @@
       </picture>
       <div class="hero-text">
         <h1>Dariusz Kisiel</h1>
-        <p class="role">Technik informatyk z Lublina. Linux, sieci i sprzęt.</p>
+        <p class="role" data-i18n="role">Technik informatyk z Lublina. Linux, sieci i sprzęt.</p>
       </div>
     </div>
-    <p class="lead">Studiuję informatykę na KUL i prowadzę Wilczy Sprzęt. Zajmuję się serwerami Linux i Proxmox, sieciami LAN, kopiami danych, automatyzacją oraz diagnostyką i modernizacją komputerów. Pracuję w Lublinie i zdalnie.</p>
-    <p class="job-search">Szukam pracy w IT: helpdesk, service desk, SOC L1 albo administracja Linux. Zdalnie lub w Lublinie, od zaraz. Jeśli masz taką ofertę, <a href="mailto:dariuszkisiel@wilczysprzet.pl">napisz do mnie</a> albo zobacz mój profil na <a href="https://www.linkedin.com/in/dariusz-kisiel/" rel="noopener noreferrer me">LinkedIn</a>.</p>
+    <p class="lead" data-i18n="lead">Studiuję informatykę na KUL i prowadzę Wilczy Sprzęt. Zajmuję się serwerami Linux i Proxmox, sieciami LAN, kopiami danych, automatyzacją oraz diagnostyką i modernizacją komputerów. Pracuję w Lublinie i zdalnie.</p>
+    <p class="job-search" data-i18n-html="job_search">Szukam pracy w IT: helpdesk, service desk, SOC L1 albo administracja Linux. Zdalnie lub w Lublinie, od zaraz. Jeśli masz taką ofertę, <a href="mailto:dariuszkisiel@wilczysprzet.pl">napisz do mnie</a> albo zobacz mój profil na <a href="https://www.linkedin.com/in/dariusz-kisiel/" rel="noopener noreferrer me">LinkedIn</a>.</p>
     <div class="actions">
-      <a class="btn primary" href="mailto:dariuszkisiel@wilczysprzet.pl">Napisz do mnie</a>
-      <a class="btn" href="tel:+48573819180">Zadzwoń: 573 819 180</a>
+      <a class="btn primary" href="mailto:dariuszkisiel@wilczysprzet.pl" data-i18n="cta_email">Napisz do mnie</a>
+      <a class="btn" href="tel:+48573819180" data-i18n="cta_call">Zadzwoń: 573 819 180</a>
       <a class="btn subtle" href="https://github.com/xBestia2004" target="_blank" rel="noopener noreferrer me">GitHub ↗</a>
     </div>
 
-    <h2 id="zakres">Czym się zajmuję</h2>
+    <h2 id="zakres" data-i18n="h_scope">Czym się zajmuję</h2>
     <div class="grid">
-      <div class="card"><h3>Linux i Proxmox</h3><p>Debian, Ubuntu Server, wirtualizacja Proxmox VE i kontenery Docker.</p></div>
-      <div class="card"><h3>Sieci LAN</h3><p>Okablowanie, szafy RACK, konfiguracja switchy i routerów.</p></div>
-      <div class="card"><h3>Backup</h3><p>Konfiguracja kopii zapasowych i regularne sprawdzanie, czy da się je odtworzyć.</p></div>
-      <div class="card"><h3>Sprzęt</h3><p>Diagnostyka, wymiana SSD i RAM oraz poprawa chłodzenia laptopów.</p></div>
+      <div class="card"><h3 data-i18n="s1_t">Linux i Proxmox</h3><p data-i18n="s1_d">Debian, Ubuntu Server, wirtualizacja Proxmox VE i kontenery Docker.</p></div>
+      <div class="card"><h3 data-i18n="s2_t">Sieci LAN</h3><p data-i18n="s2_d">Okablowanie, szafy RACK, konfiguracja switchy i routerów.</p></div>
+      <div class="card"><h3 data-i18n="s3_t">Backup</h3><p data-i18n="s3_d">Konfiguracja kopii zapasowych i regularne sprawdzanie, czy da się je odtworzyć.</p></div>
+      <div class="card"><h3 data-i18n="s4_t">Sprzęt</h3><p data-i18n="s4_d">Diagnostyka, wymiana SSD i RAM oraz poprawa chłodzenia laptopów.</p></div>
     </div>
 
-    <h2 id="github">Wybrane projekty open source</h2>
+    <h2 id="github" data-i18n="h_projects">Wybrane projekty open source</h2>
     <div class="grid projects">
       <article class="card project">
         <div>
           <h3><a href="https://github.com/xBestia2004/ksef-przegladarka" target="_blank" rel="noopener noreferrer">ksef-przegladarka</a></h3>
           <span class="project-meta">Python · Django · HTMX · AGPL-3.0</span>
-          <p>Darmowa, lokalna przeglądarka własnych faktur z KSeF 2.0 (oficjalne API MF): logowanie tokenem lub certyfikatem XAdES, filtry, XML, PDF z kodem QR i eksport CSV.</p>
+          <p data-i18n="p1_d">Darmowa, lokalna przeglądarka własnych faktur z KSeF 2.0 (oficjalne API MF): logowanie tokenem lub certyfikatem XAdES, filtry, XML, PDF z kodem QR i eksport CSV.</p>
         </div>
-        <a class="project-link" href="https://github.com/xBestia2004/ksef-przegladarka" target="_blank" rel="noopener noreferrer">Zobacz na GitHubie ↗</a>
+        <a class="project-link" href="https://github.com/xBestia2004/ksef-przegladarka" target="_blank" rel="noopener noreferrer" data-i18n="p_link">Zobacz na GitHubie ↗</a>
       </article>
       <article class="card project">
         <div>
           <h3><a href="https://github.com/xBestia2004/otwarte-firmy" target="_blank" rel="noopener noreferrer">otwarte-firmy</a></h3>
           <span class="project-meta">Python · Django · Celery · PostgreSQL</span>
-          <p>Otwarta wyszukiwarka polskich firm oparta wyłącznie na oficjalnych rejestrach (KRS, REGON, CEIDG, VAT, VIES, GLEIF). Publiczne REST API i raporty PDF.</p>
+          <p data-i18n="p2_d">Otwarta wyszukiwarka polskich firm oparta wyłącznie na oficjalnych rejestrach (KRS, REGON, CEIDG, VAT, VIES, GLEIF). Publiczne REST API i raporty PDF.</p>
         </div>
-        <a class="project-link" href="https://github.com/xBestia2004/otwarte-firmy" target="_blank" rel="noopener noreferrer">Zobacz na GitHubie ↗</a>
+        <a class="project-link" href="https://github.com/xBestia2004/otwarte-firmy" target="_blank" rel="noopener noreferrer" data-i18n="p_link">Zobacz na GitHubie ↗</a>
       </article>
       <article class="card project">
         <div>
           <h3><a href="https://github.com/xBestia2004/sysadmin-toolkit" target="_blank" rel="noopener noreferrer">sysadmin-toolkit</a></h3>
           <span class="project-meta">Bash · Python · Linux · MIT</span>
-          <p>Zestaw skryptów administracyjnych, diagnostycznych i bezpieczeństwa dla systemów Linux — bez zewnętrznych pakietów PyPI, z trybem <code>--dry-run</code> i menu <code>./zarzadzaj.sh</code>.</p>
+          <p data-i18n-html="p3_d">Zestaw skryptów administracyjnych, diagnostycznych i bezpieczeństwa dla systemów Linux — bez zewnętrznych pakietów PyPI, z trybem <code>--dry-run</code> i menu <code>./zarzadzaj.sh</code>.</p>
         </div>
-        <a class="project-link" href="https://github.com/xBestia2004/sysadmin-toolkit" target="_blank" rel="noopener noreferrer">Zobacz na GitHubie ↗</a>
+        <a class="project-link" href="https://github.com/xBestia2004/sysadmin-toolkit" target="_blank" rel="noopener noreferrer" data-i18n="p_link">Zobacz na GitHubie ↗</a>
       </article>
       <article class="card project">
         <div>
           <h3><a href="https://github.com/xBestia2004/konfigurator-win" target="_blank" rel="noopener noreferrer">konfigurator-win</a></h3>
           <span class="project-meta">PowerShell · Bash · Windows · MIT</span>
-          <p>Automatyzacja przygotowania, debloatu i wyposażenia Windows 10/11: tryb CLI, kreator GUI oraz kreator nośnika USB z Linuksa/macOS (<code>autounattend</code>).</p>
+          <p data-i18n-html="p4_d">Automatyzacja przygotowania, debloatu i wyposażenia Windows 10/11: tryb CLI, kreator GUI oraz kreator nośnika USB z Linuksa/macOS (<code>autounattend</code>).</p>
         </div>
-        <a class="project-link" href="https://github.com/xBestia2004/konfigurator-win" target="_blank" rel="noopener noreferrer">Zobacz na GitHubie ↗</a>
+        <a class="project-link" href="https://github.com/xBestia2004/konfigurator-win" target="_blank" rel="noopener noreferrer" data-i18n="p_link">Zobacz na GitHubie ↗</a>
       </article>
       <article class="card project span-2">
         <div>
           <h3><a href="https://github.com/xBestia2004/UniMac" target="_blank" rel="noopener noreferrer">UniMac</a></h3>
           <span class="project-meta">Python · PySide6 · Qt · macOS / Linux / Windows</span>
-          <p>Wieloplatformowe narzędzie do budowy bootowalnego pendrive'a z wieloma wersjami macOS (od Sierra do Tahoe) oraz obrazów maszyn wirtualnych (QCOW2, VMDK, VHDX, VDI). Fork projektu MultiMac rozszerzony o obsługę Linuksa, Windowsa i nowy interfejs Qt.</p>
+          <p data-i18n="p5_d">Wieloplatformowe narzędzie do budowy bootowalnego pendrive'a z wieloma wersjami macOS (od Sierra do Tahoe) oraz obrazów maszyn wirtualnych (QCOW2, VMDK, VHDX, VDI). Fork projektu MultiMac rozszerzony o obsługę Linuksa, Windowsa i nowy interfejs Qt.</p>
         </div>
-        <a class="project-link" href="https://github.com/xBestia2004/UniMac" target="_blank" rel="noopener noreferrer">Zobacz na GitHubie ↗</a>
+        <a class="project-link" href="https://github.com/xBestia2004/UniMac" target="_blank" rel="noopener noreferrer" data-i18n="p_link">Zobacz na GitHubie ↗</a>
       </article>
     </div>
-    <p class="section-note">Wszystkie repozytoria i aktywność znajdziesz na profilu <a href="https://github.com/xBestia2004" target="_blank" rel="noopener noreferrer me">github.com/xBestia2004</a>.</p>
+    <p class="section-note" data-i18n-html="projects_note">Wszystkie repozytoria i aktywność znajdziesz na profilu <a href="https://github.com/xBestia2004" target="_blank" rel="noopener noreferrer me">github.com/xBestia2004</a>.</p>
 
-    <h2 id="wyksztalcenie">Wykształcenie i certyfikaty</h2>
+    <h2 id="wyksztalcenie" data-i18n="h_edu">Wykształcenie i certyfikaty</h2>
     <ul>
-      <li>Technik informatyk</li>
-      <li>Student informatyki, Katolicki Uniwersytet Lubelski</li>
+      <li data-i18n="edu_1">Technik informatyk</li>
+      <li data-i18n="edu_2">Student informatyki, Katolicki Uniwersytet Lubelski</li>
     </ul>
     <p class="certs-label">Cisco Networking Academy</p>
     <div class="grid certs">
       <div class="card">
-        <h3>Sieci i CCNA</h3>
+        <h3 data-i18n="c1_t">Sieci i CCNA</h3>
         <ul>
           <li>CCNA: Introduction to Networks</li>
           <li>CCNA: Switching Routing and Wireless Essentials</li>
@@ -191,7 +201,7 @@
         </ul>
       </div>
       <div class="card">
-        <h3>Cyberbezpieczeństwo</h3>
+        <h3 data-i18n="c2_t">Cyberbezpieczeństwo</h3>
         <ul>
           <li>Network Defense</li>
           <li>Endpoint Security</li>
@@ -203,7 +213,7 @@
         </ul>
       </div>
       <div class="card">
-        <h3>Systemy operacyjne i wsparcie IT</h3>
+        <h3 data-i18n="c3_t">Systemy operacyjne i wsparcie IT</h3>
         <ul>
           <li>Linux Essentials</li>
           <li>Linux Unhatched</li>
@@ -213,7 +223,7 @@
         </ul>
       </div>
       <div class="card">
-        <h3>Programowanie i web</h3>
+        <h3 data-i18n="c4_t">Programowanie i web</h3>
         <ul>
           <li>Python Essentials 1</li>
           <li>Python Essentials 2</li>
@@ -223,7 +233,7 @@
         </ul>
       </div>
       <div class="card span-2">
-        <h3>Pozostałe, w tym English for IT</h3>
+        <h3 data-i18n="c5_t">Pozostałe, w tym English for IT</h3>
         <ul>
           <li>English for IT 1</li>
           <li>English for IT 2</li>
@@ -237,26 +247,103 @@
         </ul>
       </div>
     </div>
-    <p class="certs-note">35 ukończonych kursów Cisco Networking Academy. <a href="https://www.linkedin.com/in/dariusz-kisiel/details/certifications/" rel="noopener noreferrer me">Szczegóły i daty na LinkedIn</a>.</p>
+    <p class="certs-note" data-i18n-html="certs_note">35 ukończonych kursów Cisco Networking Academy. <a href="https://www.linkedin.com/in/dariusz-kisiel/details/certifications/" rel="noopener noreferrer me">Szczegóły i daty na LinkedIn</a>.</p>
 
     <h2 id="hackthebox">Hack The Box</h2>
-    <p>Ćwiczę bezpieczeństwo i pentesty na platformie Hack The Box. Mój publiczny profil to <a href="https://profile.hackthebox.com/profile/01a1cc77-43d5-739f-9aeb-d654a6a9dc25" target="_blank" rel="noopener noreferrer">xBestia2004</a>.</p>
+    <p data-i18n-html="htb">Ćwiczę bezpieczeństwo i pentesty na platformie Hack The Box. Mój publiczny profil to <a href="https://profile.hackthebox.com/profile/01a1cc77-43d5-739f-9aeb-d654a6a9dc25" target="_blank" rel="noopener noreferrer">xBestia2004</a>.</p>
 
-    <h2 id="firma">Usługi dla firm</h2>
-    <p>Stałą opiekę IT, administrację Linux, kontrolę backupów i hosting WordPress w abonamentach z jasnymi limitami opisuję na stronie <a href="https://wilczysprzet.pl/#abonamenty">wilczysprzet.pl</a>.</p>
+    <h2 id="firma" data-i18n="h_company">Usługi dla firm</h2>
+    <p data-i18n-html="company">Stałą opiekę IT, administrację Linux, kontrolę backupów i hosting WordPress w abonamentach z jasnymi limitami opisuję na stronie <a href="https://wilczysprzet.pl/#abonamenty">wilczysprzet.pl</a>.</p>
 
-    <h2 id="kontakt">Kontakt</h2>
-    <p>Najprościej napisz e-mail z krótkim opisem sprawy albo zadzwoń. Godziny kontaktu są elastyczne, termin ustalamy indywidualnie. Sprawy firmowe możesz też zgłosić przez <a href="https://wilczysprzet.pl/#kontakt">formularz Wilczego Sprzętu</a>.</p>
+    <h2 id="kontakt" data-i18n="h_contact">Kontakt</h2>
+    <p data-i18n-html="contact_intro">Najprościej napisz e-mail z krótkim opisem sprawy albo zadzwoń. Godziny kontaktu są elastyczne, termin ustalamy indywidualnie. Sprawy firmowe możesz też zgłosić przez <a href="https://wilczysprzet.pl/#kontakt">formularz Wilczego Sprzętu</a>.</p>
     <div class="contact">
       <div><span>E-mail</span><a href="mailto:dariuszkisiel@wilczysprzet.pl">dariuszkisiel@wilczysprzet.pl</a></div>
-      <div><span>Telefon</span><a href="tel:+48573819180">+48 573 819 180</a></div>
+      <div><span data-i18n="lbl_phone">Telefon</span><a href="tel:+48573819180">+48 573 819 180</a></div>
       <div><span>LinkedIn</span><a href="https://www.linkedin.com/in/dariusz-kisiel/" rel="noopener noreferrer me">Dariusz Kisiel</a></div>
       <div><span>GitHub</span><a href="https://github.com/xBestia2004" rel="noopener noreferrer me">github.com/xBestia2004</a></div>
     </div>
     <footer>
-      <span>© 2026 Dariusz Kisiel · Lublin</span>
-      <a href="#main">Wróć na górę ↑</a>
+      <span data-i18n="footer_copy">© 2026 Dariusz Kisiel · Lublin</span>
+      <a href="#main" data-i18n="back_top">Wróć na górę ↑</a>
     </footer>
   </main>
+  <script>
+    (() => {
+      const en = {
+        _title: "Dariusz Kisiel | IT Technician, Linux, Networking & Automation",
+        skip: "Skip to content",
+        nav_scope: "Skills",
+        nav_projects: "Projects",
+        nav_certs: "Certifications",
+        nav_contact: "Contact",
+        role: "IT Technician from Lublin, Poland. Linux, networking & hardware.",
+        lead: "I study Computer Science at KUL and run Wilczy Sprzęt. I work with Linux and Proxmox servers, LAN networking, backups, automation, and computer diagnostics & upgrades. Available locally in Lublin and remotely.",
+        job_search: 'Open to IT roles: Helpdesk, Service Desk, SOC L1, or Junior Linux Administration. Remote or in Lublin, available immediately. If you have an opening, <a href="mailto:dariuszkisiel@wilczysprzet.pl">send me an email</a> or visit my <a href="https://www.linkedin.com/in/dariusz-kisiel/" rel="noopener noreferrer me">LinkedIn profile</a>.',
+        cta_email: "Email me",
+        cta_call: "Call: +48 573 819 180",
+        h_scope: "What I do",
+        s1_t: "Linux & Proxmox",
+        s1_d: "Debian, Ubuntu Server, Proxmox VE virtualization, and Docker containers.",
+        s2_t: "LAN Networking",
+        s2_d: "Structured cabling, rack cabinets, switch & router configuration.",
+        s3_t: "Backup",
+        s3_d: "Backup setup and regular restore testing to make sure recovery actually works.",
+        s4_t: "Hardware",
+        s4_d: "Diagnostics, SSD & RAM upgrades, and laptop cooling maintenance.",
+        h_projects: "Selected open-source projects",
+        p1_d: "Free, local viewer for your own Polish e-invoices via the official KSeF 2.0 API: XAdES certificate or token auth, filters, XML, PDF with QR code, and CSV export.",
+        p2_d: "Open-source Polish company search built exclusively on official public registries (KRS, REGON, CEIDG, VAT, VIES, GLEIF). Public REST API and PDF reports.",
+        p3_d: 'Production Linux administration, diagnostics, and security scripts — Python stdlib only, with <code>--dry-run</code> safety mode and the <code>./zarzadzaj.sh</code> terminal menu.',
+        p4_d: 'Automated Windows 10/11 setup, debloating, and provisioning: CLI mode, GUI wizard, and cross-platform USB media builder from Linux/macOS (<code>autounattend</code>).',
+        p5_d: "Cross-platform tool for building a multi-version macOS bootable USB (Sierra through Tahoe) and VM disk images (QCOW2, VMDK, VHDX, VDI). Fork of MultiMac extended for Linux, Windows, and a new Qt interface.",
+        p_link: "View on GitHub ↗",
+        projects_note: 'All repositories and activity are available at <a href="https://github.com/xBestia2004" target="_blank" rel="noopener noreferrer me">github.com/xBestia2004</a>.',
+        h_edu: "Education & certifications",
+        edu_1: "IT Technician (Technik informatyk)",
+        edu_2: "Computer Science student, John Paul II Catholic University of Lublin (KUL)",
+        c1_t: "Networking & CCNA",
+        c2_t: "Cybersecurity",
+        c3_t: "Operating Systems & IT Support",
+        c4_t: "Programming & Web",
+        c5_t: "Other, including English for IT",
+        certs_note: '35 completed Cisco Networking Academy courses. <a href="https://www.linkedin.com/in/dariusz-kisiel/details/certifications/" rel="noopener noreferrer me">Details and dates on LinkedIn</a>.',
+        htb: 'I practice offensive security and labs on Hack The Box. My public profile is <a href="https://profile.hackthebox.com/profile/01a1cc77-43d5-739f-9aeb-d654a6a9dc25" target="_blank" rel="noopener noreferrer">xBestia2004</a>.',
+        h_company: "Business IT services",
+        company: 'Ongoing IT support, Linux administration, backup verification, and WordPress hosting with clear monthly limits are detailed at <a href="https://wilczysprzet.pl/#abonamenty">wilczysprzet.pl</a>.',
+        h_contact: "Contact",
+        contact_intro: 'The easiest way to reach me is an email with a short summary or a quick phone call. Hours are flexible. For business inquiries you can also use the <a href="https://wilczysprzet.pl/#kontakt">Wilczy Sprzęt contact form</a>.',
+        lbl_phone: "Phone",
+        footer_copy: "© 2026 Dariusz Kisiel · Lublin, Poland",
+        back_top: "Back to top ↑"
+      };
+      const pl = { _title: document.title };
+      document.querySelectorAll("[data-i18n]").forEach((el) => { pl[el.dataset.i18n] = el.textContent; });
+      document.querySelectorAll("[data-i18n-html]").forEach((el) => { pl[el.dataset.i18nHtml] = el.innerHTML; });
+      const buttons = document.querySelectorAll(".lang-switch button");
+
+      function apply(lang) {
+        const dict = lang === "en" ? en : pl;
+        document.documentElement.lang = lang;
+        document.title = dict._title;
+        document.querySelectorAll("[data-i18n]").forEach((el) => {
+          const k = el.dataset.i18n;
+          if (dict[k] !== undefined) el.textContent = dict[k];
+        });
+        document.querySelectorAll("[data-i18n-html]").forEach((el) => {
+          const k = el.dataset.i18nHtml;
+          if (dict[k] !== undefined) el.innerHTML = dict[k];
+        });
+        buttons.forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
+        try { localStorage.setItem("dk-lang", lang); } catch {}
+      }
+
+      buttons.forEach((b) => b.addEventListener("click", () => apply(b.dataset.lang)));
+      try {
+        const saved = localStorage.getItem("dk-lang");
+        if (saved === "en" || saved === "pl") apply(saved);
+      } catch {}
+    })();
+  </script>
 </body>
 </html>
